@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>متصدِّر — فاحص السيو وتحسين الصفحات</title>
+<meta name="description" content="أداة عربية لتحليل السيو على الصفحة: درجة فورية، قائمة إصلاحات مرتبة، وخطة محتوى وكلمات مفتاحية. كل التحليل داخل جهازك بدون أي مفتاح أو خدمة مدفوعة." />
+<meta name="theme-color" content="#070A12" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="متصدِّر" />
+<meta property="og:title" content="متصدِّر — فاحص السيو وتحسين الصفحات" />
+<meta property="og:description" content="درجة سيو فورية، إصلاحات مرتبة بالأولوية، وخطة محتوى عربية — كل شيء محلي داخل المتصفح." />
+<meta property="og:type" content="website" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1020'/%3E%3Cpath d='M18 44V30M32 44V20M46 44V36' stroke='%23E9C46A' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+/* ===== متصدِّر — نظام التصميم ===== */
+:root{
+  --ink:#070A12; --ink-2:#0B1020; --panel:rgba(255,255,255,.045); --panel-2:rgba(255,255,255,.028);
+  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.055);
+  --text:#EEF1F8; --muted:#9AA3B8; --muted-2:#6E7891;
+  --gold:#E9C46A; --gold-2:#D4A72C; --gold-soft:rgba(233,196,106,.14);
+  --teal:#2DD4BF; --ok:#34D399; --warn:#FBBF24; --bad:#F87171;
+  --r-lg:22px; --r-md:16px; --r-sm:11px;
+  --shadow:0 24px 60px -28px rgba(0,0,0,.85);
+  --font-body:"Noto Sans Arabic","Noto Kufi Arabic","Cairo","Tajawal",system-ui,"Segoe UI",Tahoma,sans-serif;
+  --font-head:"Noto Kufi Arabic","Cairo","Tajawal","Noto Sans Arabic",system-ui,Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font-body); color:var(--text); background:var(--ink);
+  min-height:100vh; line-height:1.7; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 520px at 88% -8%, rgba(233,196,106,.13), transparent 62%),
+    radial-gradient(760px 480px at 6% 4%, rgba(45,212,191,.10), transparent 60%),
+    radial-gradient(1200px 700px at 50% 108%, rgba(120,86,255,.10), transparent 65%);
+  background-attachment:fixed;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.35;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size:22px 22px; mask-image:linear-gradient(180deg, rgba(0,0,0,.55), transparent 70%);
+}
+.wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:22px 18px 64px}
+a{color:var(--gold)}
+.hidden{display:none !important}
+/* ===== الترويسة ===== */
+.topbar{display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:14px 16px; border:1px solid var(--line);
+  border-radius:var(--r-lg); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  backdrop-filter:blur(14px); box-shadow:var(--shadow); position:sticky; top:12px; z-index:20}
+.brand{display:flex; align-items:center; gap:12px; min-width:0}
+.mark{width:46px; height:46px; border-radius:14px; display:grid; place-items:center; flex:0 0 auto;
+  background:linear-gradient(150deg, rgba(233,196,106,.22), rgba(233,196,106,.04));
+  border:1px solid rgba(233,196,106,.35); box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.mark svg{width:26px;height:26px}
+.brand h1{margin:0; font-family:var(--font-head); font-size:21px; letter-spacing:.2px;
+  background:linear-gradient(90deg,#FFF6DC,#E9C46A 55%,#C99B2E); -webkit-background-clip:text; background-clip:text; color:transparent}
+.brand p{margin:0; font-size:12px; color:var(--muted); letter-spacing:.1px}
+.tabs{display:flex; gap:6px; margin-inline-start:auto; background:rgba(0,0,0,.28); padding:5px; border-radius:14px; border:1px solid var(--line-2); flex-wrap:wrap}
+.tab{appearance:none; border:0; background:transparent; color:var(--muted); font-family:inherit; font-size:13.5px; font-weight:600;
+  padding:9px 14px; border-radius:10px; cursor:pointer; transition:.2s; display:inline-flex; align-items:center; gap:7px}
+.tab:hover{color:var(--text); background:rgba(255,255,255,.05)}
+.tab.is-active{color:#141004; background:linear-gradient(180deg,#F3D98A,#DDB44C); box-shadow:0 8px 20px -10px rgba(233,196,106,.9)}
+.badge{font-size:11px; font-weight:700; padding:1px 7px; border-radius:999px; background:rgba(0,0,0,.28); color:inherit}
+.tab.is-active .badge{background:rgba(0,0,0,.16)}
+/* ===== أزرار ===== */
+.btn{appearance:none; border:1px solid transparent; font-family:inherit; font-size:14px; font-weight:700; cursor:pointer;
+  padding:12px 20px; border-radius:13px; display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:.18s; white-space:nowrap}
+.btn-primary{background:linear-gradient(180deg,#F5DE9B,#D9AC3F); color:#150F02; box-shadow:0 14px 30px -16px rgba(233,196,106,.95)}
+.btn-primary:hover{transform:translateY(-1px); filter:brightness(1.04)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{background:rgba(255,255,255,.05); border-color:var(--line); color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.09)}
+.btn-sm{padding:8px 13px; font-size:12.5px; border-radius:10px}
+.btn:disabled{opacity:.5; cursor:not-allowed}
+:where(button,input,textarea,select):focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+/* ===== كروت ===== */
+.card{border:1px solid var(--line); border-radius:var(--r-lg); background:linear-gradient(180deg, var(--panel), var(--panel-2));
+  padding:20px; box-shadow:var(--shadow); position:relative; overflow:hidden}
+.card::after{content:""; position:absolute; inset-inline:0; top:0; height:1px; background:linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent)}
+.card-head{display:flex; align-items:center; gap:10px; margin-bottom:16px; flex-wrap:wrap}
+.card-head h2{margin:0; font-family:var(--font-head); font-size:16.5px; font-weight:700}
+.card-head .hint{margin:0; font-size:12.5px; color:var(--muted)}
+.spacer{margin-inline-start:auto}
+.grid-2{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:16px; align-items:start}
+@media (max-width:900px){.grid-2{grid-template-columns:1fr}}
+/* ===== حقول ===== */
+.field{margin-bottom:14px}
+.field label{display:block; font-size:12.5px; font-weight:700; color:#C7CEDF; margin-bottom:6px; letter-spacing:.1px}
+.field label .req{color:var(--gold)}
+.field .sub{font-weight:500; color:var(--muted-2); font-size:11.5px}
+input[type=text],input[type=url],input[type=number],textarea,select{
+  width:100%; font-family:inherit; font-size:14px; color:var(--text); background:rgba(0,0,0,.32);
+  border:1px solid var(--line); border-radius:12px; padding:11px 13px; transition:.16s; line-height:1.6}
+input::placeholder,textarea::placeholder{color:#5D6678}
+input:focus,textarea:focus,select:focus{border-color:rgba(233,196,106,.6); background:rgba(0,0,0,.45); box-shadow:0 0 0 3px rgba(233,196,106,.10)}
+textarea{resize:vertical; min-height:120px}
+.row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media (max-width:620px){.row{grid-template-columns:1fr}}
+.counter{font-size:11.5px; color:var(--muted-2); margin-top:5px; display:flex; gap:8px; align-items:center}
+.counter b{color:var(--muted); font-weight:700}
+.counter .good{color:var(--ok)} .counter .mid{color:var(--warn)} .counter .bad{color:var(--bad)}
+details.paste{border:1px dashed var(--line); border-radius:14px; padding:12px 14px; margin-bottom:14px; background:rgba(255,255,255,.02)}
+details.paste summary{cursor:pointer; font-size:13px; font-weight:700; color:#C7CEDF; list-style:none}
+details.paste summary::-webkit-details-marker{display:none}
+details.paste summary::before{content:"＋"; color:var(--gold); margin-inline-end:8px; font-weight:700}
+details.paste[open] summary::before{content:"－"}
+details.paste p{margin:8px 0 10px; font-size:12px; color:var(--muted); line-height:1.65}
+.actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:4px}
+/* ===== لوحة النتيجة ===== */
+.score-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap}
+.ring{position:relative; width:148px; height:148px; flex:0 0 auto}
+.ring svg{transform:rotate(-90deg); display:block}
+.ring .track{stroke:rgba(255,255,255,.08)}
+.ring .bar{stroke:url(#goldGrad); stroke-linecap:round; transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
+.ring .val{position:absolute; inset:0; display:grid; place-items:center; text-align:center}
+.ring .val b{font-family:var(--font-head); font-size:34px; line-height:1; display:block}
+.ring .val span{font-size:11px; color:var(--muted); letter-spacing:.4px}
+.verdict{min-width:180px; flex:1 1 180px}
+.verdict .grade{font-family:var(--font-head); font-size:19px; margin:0 0 4px}
+.verdict p{margin:0; font-size:12.5px; color:var(--muted); line-height:1.7}
+.grade-bad{color:var(--bad)} .grade-mid{color:var(--warn)} .grade-good{color:var(--ok)} .grade-top{color:var(--gold)}
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:9px; margin-top:18px}
+.stat{border:1px solid var(--line-2); border-radius:13px; padding:10px 11px; background:rgba(255,255,255,.025)}
+.stat b{display:block; font-family:var(--font-head); font-size:16.5px; line-height:1.3}
+.stat span{font-size:11px; color:var(--muted-2)}
+.bars{margin-top:18px; display:grid; gap:9px}
+.bar-row{display:grid; grid-template-columns:84px 1fr 38px; align-items:center; gap:10px; font-size:12px; color:var(--muted)}
+.bar-track{height:7px; border-radius:999px; background:rgba(255,255,255,.07); overflow:hidden}
+.bar-fill{height:100%; border-radius:999px; background:linear-gradient(90deg,#C99B2E,#F3D98A); transition:width .8s cubic-bezier(.22,1,.36,1)}
+.bar-row b{font-family:var(--font-head); color:var(--text); font-size:12.5px; text-align:left; direction:ltr}
+.empty{display:grid; place-items:center; text-align:center; padding:38px 18px; color:var(--muted); min-height:320px}
+.empty .icon{width:64px; height:64px; border-radius:20px; display:grid; place-items:center; margin-bottom:14px;
+  background:linear-gradient(150deg, rgba(233,196,106,.16), rgba(45,212,191,.06)); border:1px solid var(--line)}
+.empty h3{margin:0 0 6px; font-family:var(--font-head); font-size:15px; color:#D6DCEC}
+.empty p{margin:0; font-size:12.5px; max-width:290px; line-height:1.8}
+/* ===== الإصلاحات ===== */
+.sec-head{display:flex; align-items:center; gap:10px; margin:26px 0 12px; flex-wrap:wrap}
+.sec-head h2{margin:0; font-family:var(--font-head); font-size:17px}
+.seg{display:inline-flex; gap:4px; background:rgba(0,0,0,.3); padding:4px; border-radius:11px; border:1px solid var(--line-2); margin-inline-start:auto}
+.seg button{appearance:none; border:0; background:transparent; color:var(--muted); font-family:inherit; font-size:12px; font-weight:700; padding:6px 11px; border-radius:8px; cursor:pointer}
+.seg button.on{background:rgba(255,255,255,.1); color:var(--text)}
+.fixes{display:grid; gap:10px}
+.fix{border:1px solid var(--line-2); border-radius:var(--r-md); padding:14px 15px; background:rgba(255,255,255,.022);
+  border-inline-start:3px solid var(--muted-2); animation:rise .45s both}
+.fix.critical{border-inline-start-color:var(--bad)}
+.fix.warning{border-inline-start-color:var(--warn)}
+.fix.good{border-inline-start-color:var(--ok)}
+.fix-top{display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.fix-top h3{margin:0; font-size:14px; font-weight:700; font-family:var(--font-head)}
+.pill{font-size:10.5px; font-weight:800; padding:2px 9px; border-radius:999px; letter-spacing:.2px}
+.pill.critical{background:rgba(248,113,113,.14); color:#FCA5A5; border:1px solid rgba(248,113,113,.28)}
+.pill.warning{background:rgba(251,191,36,.13); color:#FCD34D; border:1px solid rgba(251,191,36,.26)}
+.pill.good{background:rgba(52,211,153,.12); color:#6EE7B7; border:1px solid rgba(52,211,153,.26)}
+.pts{margin-inline-start:auto; font-family:var(--font-head); font-size:12px; color:var(--gold); background:var(--gold-soft); padding:2px 9px; border-radius:8px}
+.fix .why{margin:8px 0 0; font-size:12.5px; color:var(--muted); line-height:1.75}
+.fix .how{margin:6px 0 0; font-size:12.5px; color:#CBD3E4; line-height:1.75}
+.fix .how b{color:var(--gold); font-weight:700}
+.fix .metric{font-size:11.5px; color:var(--muted-2); margin-top:6px}
+/* ===== جدول ===== */
+.table-wrap{overflow-x:auto; border:1px solid var(--line-2); border-radius:var(--r-md)}
+table{width:100%; border-collapse:collapse; font-size:12.5px; min-width:520px}
+th,td{padding:10px 12px; text-align:right; border-bottom:1px solid var(--line-2)}
+th{font-size:11.5px; color:var(--muted); font-weight:700; background:rgba(255,255,255,.03); white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(255,255,255,.025)}
+td.num{font-family:var(--font-head); direction:ltr; text-align:left}
+.tag{font-size:11px; padding:1px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); white-space:nowrap}
+.tag.on{color:#6EE7B7; border-color:rgba(52,211,153,.3); background:rgba(52,211,153,.1)}
+.tag.off{color:#94A0B8}
+/* ===== خطة المحتوى ===== */
+.plan-grid{display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:16px; align-items:start}
+@media (max-width:900px){.plan-grid{grid-template-columns:1fr}}
+.cluster{margin-bottom:14px}
+.cluster h4{margin:0 0 8px; font-size:12.5px; color:#C7CEDF; font-family:var(--font-head); display:flex; align-items:center; gap:8px}
+.chips{display:flex; flex-wrap:wrap; gap:7px}
+.chip{font-size:12px; padding:5px 11px; border-radius:999px; background:rgba(255,255,255,.045); border:1px solid var(--line);
+  color:#D3DAEA; cursor:pointer; transition:.16s}
+.chip:hover{background:rgba(233,196,106,.14); border-color:rgba(233,196,106,.4); color:#F7E7BC}
+.outline-item{display:grid; grid-template-columns:22px 1fr auto; gap:10px; align-items:baseline; padding:9px 0; border-bottom:1px dashed var(--line-2); font-size:13px}
+.outline-item:last-child{border-bottom:0}
+.outline-item .h{color:var(--gold); font-family:var(--font-head); font-size:11px; font-weight:700}
+.outline-item .t{color:#D8DFEE}
+.outline-item .w{font-size:11px; color:var(--muted-2); white-space:nowrap}
+.outline-item.sub{padding-inline-start:26px}
+.outline-item.sub .t{color:#B9C2D6; font-size:12.5px}
+.cal{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px}
+.week{border:1px solid var(--line-2); border-radius:14px; padding:12px; background:rgba(255,255,255,.022)}
+.week h5{margin:0 0 8px; font-size:12px; color:var(--gold); font-family:var(--font-head)}
+.week li{font-size:12px; color:#C6CEDF; margin-bottom:7px; line-height:1.6; list-style:none; padding-inline-start:12px; position:relative}
+.week li::before{content:""; position:absolute; inset-inline-start:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--gold); opacity:.7}
+.week ul{margin:0; padding:0}
+/* ===== سجل ===== */
+.log-item{display:grid; grid-template-columns:1fr auto auto; gap:12px; align-items:center; padding:12px 14px; border:1px solid var(--line-2);
+  border-radius:14px; background:rgba(255,255,255,.022); margin-bottom:9px}
+.log-item .kw{font-family:var(--font-head); font-size:13.5px}
+.log-item .meta{font-size:11.5px; color:var(--muted-2)}
+.log-score{font-family:var(--font-head); font-size:18px; min-width:46px; text-align:center}
+/* ===== توست ===== */
+#toast{position:fixed; inset-inline:0; bottom:22px; display:flex; justify-content:center; z-index:60; pointer-events:none}
+#toast .msg{background:linear-gradient(180deg,#1A2136,#111725); border:1px solid var(--line); color:var(--text);
+  padding:11px 18px; border-radius:13px; font-size:13px; box-shadow:var(--shadow); opacity:0; transform:translateY(14px); transition:.28s}
+#toast.show .msg{opacity:1; transform:translateY(0)}
+/* ===== عن الأداة ===== */
+.about-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px}
+.about-grid .card{padding:17px}
+.about-grid h3{margin:0 0 7px; font-size:14px; font-family:var(--font-head); color:#E4E9F5}
+.about-grid p{margin:0; font-size:12.5px; color:var(--muted); line-height:1.8}
+footer{margin-top:34px; text-align:center; font-size:11.5px; color:var(--muted-2); line-height:2}
+@keyframes rise{from{opacity:0; transform:translateY(9px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
+
+@media (max-width:640px){
+  .wrap{padding:12px 11px 44px}
+  .topbar{padding:10px 11px; gap:9px; border-radius:16px; top:8px}
+  .brand h1{font-size:18px}
+  .brand p{display:none}
+  .mark{width:38px;height:38px;border-radius:11px}
+  .tabs{order:3; width:100%; margin:0; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{white-space:nowrap; padding:8px 11px; font-size:12.5px}
+  #installBtn{order:2; margin-inline-start:auto}
+  .card{padding:15px; border-radius:16px}
+  .score-wrap{gap:12px}
+  .ring{width:120px;height:120px}
+  .ring svg{width:120px;height:120px}
+  .fix{padding:12px}
+  .sec-head{gap:8px}
+  .sec-head .seg{width:100%; margin:0; overflow-x:auto}
+  .sec-head .btn{flex:1}
+}
+@media print{
+  body{background:#fff; color:#111; background-image:none}
+  .topbar,.actions,.seg,#toast,footer,.form-card,details.paste,.btn{display:none !important}
+  .card{border-color:#ddd; box-shadow:none; background:#fff; color:#111}
+  .fix,.stat,.table-wrap{border-color:#ddd; background:#fff}
+  .fix .why,.fix .how,.verdict p,.stat span,.empty p{color:#333}
+  th{background:#f4f4f4; color:#111} td,th{border-color:#e2e2e2}
+  .ring .val b{color:#111}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 19V12M12 19V5M19 19V15" stroke="#E9C46A" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="9" r="2" fill="#2DD4BF"/></svg>
+      </span>
+      <div>
+        <h1>متصدِّر</h1>
+        <p>فاحص السيو وتحسين الصفحات — يعمل بالكامل داخل جهازك</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="أقسام الأداة">
+      <button class="tab is-active" data-tab="audit" role="tab" aria-selected="true">التحليل</button>
+      <button class="tab" data-tab="plan" role="tab" aria-selected="false">خطة المحتوى</button>
+      <button class="tab" data-tab="log" role="tab" aria-selected="false">السجل <span class="badge" id="logCount">0</span></button>
+      <button class="tab" data-tab="about" role="tab" aria-selected="false">عن الأداة</button>
+    </nav>
+    <button class="btn btn-ghost btn-sm hidden" id="installBtn">تثبيت التطبيق</button>
+  </header>
+
+  <main>
+    <!-- ===== التحليل ===== -->
+    <section class="panel" id="tab-audit" role="tabpanel">
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card form-card">
+          <div class="card-head">
+            <h2>بيانات الصفحة</h2>
+            <p class="hint">املأ ما عندك، والباقي اتركه فاضي</p>
+          </div>
+
+          <div class="field">
+            <label for="kw">الكلمة المفتاحية الرئيسية <span class="req">*</span> <span class="sub">مثال: تصميم متجر إلكتروني</span></label>
+            <input type="text" id="kw" placeholder="اكتب الكلمة أو الجملة التي تريد التصدّر بها" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="title">عنوان الصفحة (Title)</label>
+            <input type="text" id="title" placeholder="عنوان يظهر في نتائج جوجل" autocomplete="off" />
+            <div class="counter" id="titleCount"><b>0</b> حرف <span class="sub">المدى المثالي ٣٠ – ٦٠ حرفًا</span></div>
+          </div>
+
+          <div class="field">
+            <label for="desc">وصف الصفحة (Meta description)</label>
+            <textarea id="desc" rows="3" placeholder="وصف مختصر يشجّع على الضغط" style="min-height:84px"></textarea>
+            <div class="counter" id="descCount"><b>0</b> حرف <span class="sub">المدى المثالي ٧٠ – ١٦٠ حرفًا</span></div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="slug">رابط الصفحة (Slug)</label>
+              <input type="text" id="slug" placeholder="مثال: /ecommerce-design" autocomplete="off" dir="ltr" style="text-align:left" />
+            </div>
+            <div class="field">
+              <label for="brand">اسم الموقع / العلامة</label>
+              <input type="text" id="brand" placeholder="اختياري — لاقتراح صيغ العنوان" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="content">نص الصفحة <span class="sub">الصق النص الظاهر للزائر</span></label>
+            <textarea id="content" rows="9" placeholder="الصق هنا نص الصفحة… ابدأ العناوين بسطر يبدأ بـ # أو ## وسيتعرّف عليها تلقائيًا"></textarea>
+            <div class="counter" id="contentCount"><b>0</b> كلمة</div>
+          </div>
+
+          <details class="paste">
+            <summary>لصق كود HTML كامل (اختياري — أدق نتيجة)</summary>
+            <p>الصق كود الصفحة (Ctrl+U ثم نسخ) لاستخراج العنوان والوصف والعناوين والصور والروابط تلقائيًا. لا يتم إرسال أي شيء لأي مكان.</p>
+            <textarea id="html" rows="5" placeholder="&lt;html&gt;…" style="font-family:ui-monospace,monospace; direction:ltr; text-align:left; font-size:12px"></textarea>
+            <div class="actions" style="margin-top:10px">
+              <button class="btn btn-ghost btn-sm" id="extractBtn" type="button">استخراج البيانات من الكود</button>
+              <span class="counter" id="extractNote" style="margin:0"></span>
+            </div>
+          </details>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="analyzeBtn" type="button">حلّل الصفحة</button>
+            <button class="btn btn-ghost" id="sampleBtn" type="button">تجربة نموذج</button>
+            <button class="btn btn-ghost" id="clearBtn" type="button">مسح</button>
+          </div>
+        </div>
+
+        <div class="card" id="resultCard" aria-live="polite">
+          <div class="empty" id="resultEmpty">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none"><path d="M4 17V9M9.5 17V4M15 17v-6M20.5 17v-9" stroke="#E9C46A" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>النتيجة هتظهر هنا</h3>
+            <p>اكتب الكلمة المفتاحية ونص الصفحة، واضغط «حلّل الصفحة» لتحصل على درجة من 100 وقائمة إصلاحات مرتبة بالأولوية.</p>
+          </div>
+          <div id="resultBody" class="hidden">
+            <div class="card-head" style="margin-bottom:14px">
+              <h2>درجة السيو</h2>
+              <span class="hint" id="resultMeta"></span>
+            </div>
+            <div class="score-wrap">
+              <div class="ring">
+                <svg width="148" height="148" viewBox="0 0 148 148" aria-hidden="true">
+                  <defs><linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E7B4"/><stop offset=".55" stop-color="#E9C46A"/><stop offset="1" stop-color="#C99B2E"/></linearGradient></defs>
+                  <circle class="track" cx="74" cy="74" r="64" fill="none" stroke-width="12"/>
+                  <circle class="bar" id="ringBar" cx="74" cy="74" r="64" fill="none" stroke-width="12" stroke-dasharray="402.1" stroke-dashoffset="402.1"/>
+                </svg>
+                <div class="val"><div><b id="scoreVal">0</b><span>من 100</span></div></div>
+              </div>
+              <div class="verdict">
+                <p class="grade" id="gradeText">—</p>
+                <p id="gradeNote"></p>
+              </div>
+            </div>
+            <div class="stats" id="statsGrid"></div>
+            <div class="bars" id="barsGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="fixesSection" class="hidden">
+        <div class="sec-head">
+          <h2>الإصلاحات المرتّبة بالأولوية</h2>
+          <div class="seg" id="sevSeg" role="group" aria-label="تصفية الإصلاحات">
+            <button data-sev="all" class="on" type="button">الكل</button>
+            <button data-sev="critical" type="button">حرج</button>
+            <button data-sev="warning" type="button">مهم</button>
+            <button data-sev="good" type="button">مكتمل</button>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn btn-ghost btn-sm" id="printBtn" type="button">طباعة / PDF</button>
+          <button class="btn btn-ghost btn-sm" id="reportBtn" type="button">تنزيل تقرير HTML</button>
+          <button class="btn btn-ghost btn-sm" id="copyReportBtn" type="button">نسخ ملخص</button>
+        </div>
+        <div class="fixes" id="fixesList"></div>
+
+        <div class="sec-head"><h2>الكلمات المستهدفة داخل الصفحة</h2></div>
+        <div class="table-wrap">
+          <table id="kwTable">
+            <thead><tr><th>الكلمة / العبارة</th><th>التكرار</th><th>الكثافة</th><th>العنوان</th><th>الوصف</th><th>H1</th><th>أول 100 كلمة</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="counter" style="margin-top:10px">الكثافة المثالية للعبارة بين 0.5% و2.5% من إجمالي الكلمات. الحشو فوق 3.5% يضرّ الترتيب.</p>
+      </div>
+    </section>
+    <!-- ===== خطة المحتوى ===== -->
+    <section class="panel hidden" id="tab-plan" role="tabpanel">
+      <div class="plan-grid" style="margin-top:16px">
+        <div class="card">
+          <div class="card-head"><h2>مولّد خطة المحتوى</h2></div>
+          <div class="field">
+            <label for="planKw">الكلمة المفتاحية الأساسية <span class="req">*</span></label>
+            <input type="text" id="planKw" placeholder="مثال: تصميم متجر إلكتروني" />
+          </div>
+          <div class="field">
+            <label for="planAudience">الجمهور المستهدف</label>
+            <select id="planAudience">
+              <option value="merchants">أصحاب المتاجر والمشاريع الصغيرة</option>
+              <option value="professionals">مهنيون وأصحاب حِرَف</option>
+              <option value="students">طلاب ومبتدئون</option>
+              <option value="companies">شركات ومؤسسات</option>
+              <option value="consumers">مستهلكون عاديون</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="planGoal">هدف المحتوى</label>
+            <select id="planGoal">
+              <option value="sales">بيع مباشر / طلبات</option>
+              <option value="leads">جمع بيانات وعملاء محتملين</option>
+              <option value="traffic">زيارات من البحث</option>
+              <option value="trust">بناء ثقة وسمعة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="planCity">المدينة أو السوق <span class="sub">اختياري</span></label>
+            <input type="text" id="planCity" placeholder="مثال: القاهرة" />
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" id="planBtn" type="button">ولّد الخطة</button>
+            <button class="btn btn-ghost" id="planCsvBtn" type="button" disabled>تصدير CSV</button>
+          </div>
+          <p class="counter" style="margin-top:12px">الخطة تُبنى من قوالب لغوية عربية محلية — بدون أي اتصال بالإنترنت.</p>
+        </div>
+        <div class="card" id="planOut">
+          <div class="empty" id="planEmpty">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none"><path d="M5 4h14M5 10h14M5 16h9M5 20h6" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>خطتك جاهزة في ثانية</h3>
+            <p>اكتب كلمة مفتاحية واحدة واضغط «ولّد الخطة»: مجموعات كلمات، هيكل مقال بعناوين، تقويم أربعة أسابيع، وصيغ عنوان ووصف جاهزة.</p>
+          </div>
+          <div id="planBody" class="hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== السجل ===== -->
+    <section class="panel hidden" id="tab-log" role="tabpanel">
+      <div class="card" style="margin-top:16px">
+        <div class="card-head">
+          <h2>سجل التحليلات</h2>
+          <p class="hint">محفوظ داخل جهازك فقط</p>
+          <div class="spacer"></div>
+          <button class="btn btn-ghost btn-sm" id="clearLogBtn" type="button">حذف السجل</button>
+        </div>
+        <div id="logList"></div>
+      </div>
+    </section>
+
+    <!-- ===== عن الأداة ===== -->
+    <section class="panel hidden" id="tab-about" role="tabpanel">
+      <div class="about-grid" style="margin-top:16px">
+        <div class="card">
+          <h3>كل شيء محلي</h3>
+          <p>التحليل يتم داخل متصفحك بلغة JavaScript فقط. لا يُرسل نص الصفحة ولا الكلمات المفتاحية إلى أي سيرفر، ولا تحتاج أي مفتاح API ولا اشتراك.</p>
+        </div>
+        <div class="card">
+          <h3>كيف تحصل على أفضل نتيجة</h3>
+          <p>الصق كود HTML للصفحة إن أمكن، لأن الأداة تستخرج منه العنوان والوصف والعناوين والصور والروابط. ولو لم يكن متاحًا فالصق النص واكتب العناوين بسطر يبدأ بـ # أو ##.</p>
+        </div>
+        <div class="card">
+          <h3>الدرجة ليست وحيًا</h3>
+          <p>الدرجة مؤشر على اكتمال عناصر السيو داخل الصفحة (On-Page). الترتيب النهائي يعتمد أيضًا على الروابط الخارجية وسلطة الموقع وسرعة التحميل وتجربة المستخدم.</p>
+        </div>
+        <div class="card">
+          <h3>تثبيت كتطبيق</h3>
+          <p>من كروم على أندرويد: قائمة ⋮ ← «تثبيت التطبيق». من سفاري على آيفون: زر المشاركة ← «إضافة إلى الشاشة الرئيسية». بعد التثبيت يعمل التطبيق بدون إنترنت.</p>
+        </div>
+        <div class="card">
+          <h3>خطة المحتوى</h3>
+          <p>المولّد يبني مجموعات كلمات (تجارية، تعريفية، طويلة الذيل، أسئلة، محلية) وهيكل مقال وتقويم نشر من قوالب عربية. عدّل النتائج بما يناسب نشاطك قبل النشر.</p>
+        </div>
+        <div class="card">
+          <h3>تصدير</h3>
+          <p>تقدر تطبع التقرير كـ PDF من نافذة الطباعة، أو تنزّل تقريرًا بصيغة HTML، أو تصدّر خطة المحتوى كملف CSV يفتح في إكسل وجوجل شيتس.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    متصدِّر — أداة عربية للسيو على الصفحة. تعمل بدون إنترنت بعد أول تحميل.<br />
+    الإصدار 1.0 · تصميم وتطوير Mohamed Farag
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite"><div class="msg"></div></div>
+<script>
+(function(){
+  "use strict";
+  /* ================= أدوات مساعدة ================= */
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var AR_DIAC = /[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g;
+
+  function norm(s){
+    return (s||"").toString()
+      .replace(AR_DIAC, "")
+      .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ة/g, "ه")
+      .replace(/[^\p{L}\p{N}\s]+/gu, " ")
+      .replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  function toks(s){ var n = norm(s); return n ? n.split(" ") : []; }
+  function stem(w){
+    if(w.length <= 3) return w;
+    w = w.replace(/^وال/, "").replace(/^بال/, "").replace(/^كال/, "").replace(/^لل/, "").replace(/^ال/, "");
+    w = w.replace(/^(و|ب|ل|ف|ك)(?=[\u0621-\u064Aa-z]{3,})/, "");
+    w = w.replace(/(ات|ون|ين|ان|ها|هم|هما|كم|نا|ية|يه|ه)$/, "");
+    return w.length >= 2 ? w : arguments[0];
+  }
+  function stemAll(arr){ return arr.map(stem); }
+  function countPhrase(textStems, kwStems){
+    if(!kwStems.length) return 0;
+    var n = 0, i = 0;
+    while(i <= textStems.length - kwStems.length){
+      var ok = true;
+      for(var j = 0; j < kwStems.length; j++){ if(textStems[i+j] !== kwStems[j]){ ok = false; break; } }
+      if(ok){ n++; i += kwStems.length; } else { i++; }
+    }
+    return n;
+  }
+  function hasPhrase(text, kw){ return countPhrase(stemAll(toks(text)), stemAll(toks(kw))) > 0; }
+  function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+  function fmt(n){ return new Intl.NumberFormat("ar-EG").format(n); }
+  function arDigits(v){ return String(v).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+  function pct(n){ return arDigits(Math.round(n*10)/10).replace(".", "٫"); }
+  function esc(s){ return (s||"").toString().replace(/[&<>"]/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]; }); }
+  function todayISO(){ var d = new Date(); return d.toISOString().slice(0,10); }
+  function arDate(ts){ try{ return new Intl.DateTimeFormat("ar-EG", {day:"numeric", month:"long", year:"numeric"}).format(new Date(ts)); }catch(e){ return ""; } }
+
+  var toastTimer = null;
+  function toast(msg){
+    var box = $("#toast"); $(".msg", box).textContent = msg;
+    box.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ box.classList.remove("show"); }, 2600);
+  }
+  function store(key, val){
+    try{
+      if(val === undefined){ var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; }
+      if(val === null){ localStorage.removeItem(key); return null; }
+      localStorage.setItem(key, JSON.stringify(val)); return val;
+    }catch(e){ return null; }
+  }
+  function copyText(txt){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(txt).then(function(){ toast("تم النسخ"); })
+        .catch(function(){ fallbackCopy(txt); });
+    }
+    fallbackCopy(txt);
+  }
+  function fallbackCopy(txt){
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0"; ta.style.top = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("تم النسخ"); }catch(e){ toast("انسخ يدويًا من النافذة"); }
+    document.body.removeChild(ta);
+  }
+  function download(name, content, type){
+    try{
+      var blob = new Blob([content], {type: type || "text/plain;charset=utf-8"});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1200);
+      toast("تم تنزيل الملف");
+    }catch(e){ toast("التنزيل غير متاح في هذه البيئة"); }
+  }
+
+  /* ================= قراءة المدخلات واستخراج الهيكل ================= */
+  function readInputs(){
+    return {
+      kw: $("#kw").value.trim(),
+      title: $("#title").value.trim(),
+      desc: $("#desc").value.trim(),
+      slug: $("#slug").value.trim(),
+      brand: $("#brand").value.trim(),
+      content: $("#content").value.trim(),
+      html: $("#html").value.trim()
+    };
+  }
+  function cleanDocText(doc){
+    ["script","style","noscript","svg","iframe","header","footer","nav","form"].forEach(function(tag){
+      Array.prototype.slice.call(doc.querySelectorAll(tag)).forEach(function(el){ el.remove(); });
+    });
+    var t = doc.body ? doc.body.textContent : doc.documentElement.textContent;
+    return (t||"").replace(/\u00a0/g, " ").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+  }
+  function buildStructure(inp){
+    var out = {
+      title: inp.title, desc: inp.desc, text: inp.content,
+      h1: [], h2: [], h3: [], images: [], links: [], fromHtml: false
+    };
+    if(inp.html){
+      try{
+        var doc = new DOMParser().parseFromString(inp.html, "text/html");
+        out.fromHtml = true;
+        out.h1 = $$("h1", doc).map(function(e){ return e.textContent.trim(); }).filter(Boolean);
+        out.h2 = $$("h2", doc).map(function(e){ return e.textContent.trim(); }).filter(Boolean);
+        out.h3 = $$("h3", doc).map(function(e){ return e.textContent.trim(); }).filter(Boolean);
+        out.images = $$("img", doc).map(function(i){ return {alt: (i.getAttribute("alt")||"").trim(), src: i.getAttribute("src")||""}; });
+        out.links = $$("a[href]", doc).map(function(a){ return a.getAttribute("href")||""; });
+        if(!out.title){ var t = $("title", doc); if(t) out.title = t.textContent.trim(); }
+        if(!out.desc){ var m = $('meta[name="description"]', doc); if(m) out.desc = (m.getAttribute("content")||"").trim(); }
+        var bodyText = cleanDocText(doc);
+        if(!out.text || out.text.length < 60){ out.text = bodyText; }
+        if(!out.h1.length && !out.h2.length){
+          out.h2 = $$("h1,h2", doc).map(function(e){ return e.textContent.trim(); }).filter(Boolean);
+        }
+      }catch(e){ out.fromHtml = false; }
+    }
+    if(!out.h1.length && !out.h2.length && out.text){
+      var lines = out.text.split(/\n+/);
+      lines.forEach(function(line){
+        var l = line.trim();
+        if(/^###\s+/.test(l)) out.h3.push(l.replace(/^###\s+/, ""));
+        else if(/^##\s+/.test(l)) out.h2.push(l.replace(/^##\s+/, ""));
+        else if(/^#\s+/.test(l)) out.h1.push(l.replace(/^#\s+/, ""));
+      });
+    }
+    return out;
+  }
+  function textStats(text){
+    var words = toks(text);
+    var sentences = (text||"").split(/[.!?؟…]+|\n+/).map(function(s){ return s.trim(); }).filter(function(s){ return toks(s).length > 2; });
+    var paras = (text||"").split(/\n\s*\n|\n/).map(function(p){ return p.trim(); })
+      .filter(function(p){ return p.length > 0 && !/^#{1,3}\s/.test(p); });
+    var sentLens = sentences.map(function(s){ return toks(s).length; });
+    var longSent = sentLens.filter(function(n){ return n >= 25; }).length;
+    var paraLens = paras.map(function(p){ return toks(p).length; });
+    return {
+      words: words.length, tokens: words,
+      sentences: sentences.length,
+      avgSentence: sentLens.length ? sentLens.reduce(function(a,b){ return a+b; },0)/sentLens.length : 0,
+      longRatio: sentLens.length ? longSent/sentLens.length : 0,
+      paras: paras.length,
+      avgPara: paraLens.length ? paraLens.reduce(function(a,b){ return a+b; },0)/paraLens.length : 0,
+      first100: words.slice(0,100).join(" ")
+    };
+  }
+
+  /* ================= محرّك التحليل ================= */
+  var GROUPS = {title:"العنوان", desc:"الوصف", content:"المحتوى", keywords:"الكلمات المفتاحية", structure:"الهيكل", technical:"التقنية", readability:"القراءة"};
+  var CTA_WORDS = ["اطلب","احصل","اكتشف","احجز","تعرّف","تعرف","اشترك","جرب","جرّب","حمل","حمّل","تواصل","ابدأ","ابدء","سجل","سجّل","قارن","شاهد","استفد","كلمنا","واتساب"];
+  var POWER_WORDS = ["أفضل","افضل","دليل","مجاني","مجانا","خطوات","سعر","أسعار","اسعار","كيف","طريقة","مراجعة","مقارنة","بديل","سريع","احترافي","2026","2025","حصري","مضمون"];
+
+  function analyze(inp){
+    var st = buildStructure(inp);
+    var stats = textStats(st.text);
+    var kw = inp.kw, kwStems = stemAll(toks(kw)), kwLen = kwStems.length || 1;
+    var title = st.title || "", desc = st.desc || "";
+    var occ = countPhrase(stemAll(stats.tokens), kwStems);
+    var density = stats.words ? (occ * kwLen / stats.words) * 100 : 0;
+    var checks = [];
+    function mk(group, weight, score, title, why, fix, metric, skip){
+      checks.push({group:group, weight:weight, score:clamp(score,0,1), title:title, why:why, fix:fix, metric:metric||"", skip:!!skip});
+    }
+
+    /* ---- العنوان ---- */
+    var tl = title.length;
+    var tScore = tl === 0 ? 0 : (tl >= 30 && tl <= 60 ? 1 : (tl >= 20 && tl <= 72 ? 0.55 : 0.15));
+    mk("title", 11, tScore, "طول عنوان الصفحة " + (tl === 0 ? "غير موجود" : (tl < 30 ? "قصير" : (tl > 60 ? "طويل" : "مثالي"))),
+      "العنوان الحالي " + fmt(tl) + " حرفًا. جوجل يعرض عادة من 50 إلى 60 حرفًا، وما بعدها يُقصّ بثلاث نقاط.",
+      tl === 0 ? "اكتب عنوانًا من 30 إلى 60 حرفًا يحتوي الكلمة المفتاحية قرب البداية."
+        : (tl > 60 ? "اختصر العنوان إلى 60 حرفًا واحتفظ بالكلمة المفتاحية في أوله." : "وسّع العنوان قليلًا بإضافة فائدة واضحة أو اسم العلامة حتى يصل 30 حرفًا على الأقل."),
+      tl + " حرفًا");
+
+    var kwInTitle = hasPhrase(title, kw);
+    var kwEarly = false;
+    if(kwInTitle){
+      var idx = norm(title).indexOf(norm(kw));
+      kwEarly = idx >= 0 && idx <= Math.max(12, norm(title).length * 0.4);
+    }
+    mk("title", 10, kwInTitle ? (kwEarly ? 1 : 0.7) : 0, kwInTitle ? "الكلمة المفتاحية موجودة في العنوان" : "الكلمة المفتاحية غائبة عن العنوان",
+      kwInTitle ? (kwEarly ? "ظهرت في الجزء الأول من العنوان، وهذا أفضل موضع للترتيب." : "ظهرت متأخرة قليلًا داخل العنوان.")
+        : "العنوان أهم عنصر On-Page، وبدون الكلمة المفتاحية فيه يصعب أن تظهر الصفحة على البحث عنها.",
+      kwInTitle ? "حرّك الكلمة المفتاحية إلى أول 60% من العنوان." : "أضف «" + (kw||"الكلمة المفتاحية") + "» إلى العنوان بصيغة طبيعية مقروءة.",
+      kwInTitle ? (kwEarly ? "موضع قوي" : "موضع متوسط") : "غير موجودة");
+
+    if(inp.brand){
+      var brandIn = norm(title).indexOf(norm(inp.brand)) >= 0;
+      mk("title", 3, brandIn ? 1 : 0.5, "اسم العلامة في العنوان",
+        brandIn ? "اسم العلامة موجود في العنوان فيساعد على التعرّف على الموقع." : "اسم العلامة غير موجود في العنوان.",
+        brandIn ? "اتركه كما هو." : "أضف اسم العلامة في نهاية العنوان بصيغة قصيرة مثل: «… | " + inp.brand + "».",
+        brandIn ? "موجود" : "غير موجود");
+    }
+    var hasPower = POWER_WORDS.some(function(w){ return norm(title).indexOf(norm(w)) >= 0; }) || /\d/.test(title);
+    mk("title", 4, hasPower ? 1 : 0.35, "العنوان يحتوي عنصر جذب (رقم أو كلمة قوة)",
+      hasPower ? "وجود رقم أو كلمة مثل «دليل / أفضل / سعر» يرفع نسبة النقر من نتائج البحث." : "العنوان وصفي فقط بدون عنصر يجذب النقر.",
+      "أضف رقمًا أو كلمة قوة: «٧ خطوات»، «دليل 2026»، «أفضل الأسعار».",
+      hasPower ? "موجود" : "غير موجود");
+
+    /* ---- الوصف ---- */
+    var dl = desc.length;
+    var dScore = dl === 0 ? 0 : (dl >= 70 && dl <= 160 ? 1 : (dl >= 50 && dl <= 180 ? 0.6 : 0.2));
+    mk("desc", 9, dScore, dl === 0 ? "وصف الصفحة غير موجود" : "طول وصف الصفحة " + (dl < 70 ? "قصير" : (dl > 160 ? "طويل" : "مثالي")),
+      "الوصف الحالي " + fmt(dl) + " حرفًا. المدى الذي يظهر كاملًا في جوجل هو 70 – 160 حرفًا.",
+      dl === 0 ? "اكتب وصفًا من 120 إلى 155 حرفًا يلخّص الفائدة ويحتوي الكلمة المفتاحية ودعوة للضغط."
+        : (dl > 160 ? "اختصر الوصف إلى 160 حرفًا حتى لا يُقصّ في النتائج." : "أضف تفصيلًا واحدًا مفيدًا للوصول إلى 70 حرفًا على الأقل."),
+      dl + " حرفًا");
+
+    var kwInDesc = hasPhrase(desc, kw);
+    mk("desc", 6, kwInDesc ? 1 : 0, kwInDesc ? "الكلمة المفتاحية موجودة في الوصف" : "الكلمة المفتاحية غائبة عن الوصف",
+      kwInDesc ? "ظهورها في الوصف يجعلها غامقة في نتائج البحث فيزيد النقر." : "الوصف بلا الكلمة المفتاحية يفقد فرصة إبرازها في النتائج.",
+      kwInDesc ? "لا تغيير مطلوب." : "أضف «" + (kw||"الكلمة المفتاحية") + "» داخل جملة طبيعية في الوصف.",
+      kwInDesc ? "موجودة" : "غير موجودة");
+
+    var ctaInDesc = CTA_WORDS.some(function(w){ return desc.indexOf(w) >= 0; });
+    mk("desc", 4, ctaInDesc ? 1 : 0.3, "الوصف يحتوي دعوة للضغط",
+      ctaInDesc ? "وجود فعل مثل «اطلب / اكتشف / احجز» يرفع نسبة النقر." : "الوصف يشرح فقط بدون أن يطلب من القارئ خطوة.",
+      "أضف دعوة قصيرة في آخر الوصف: «اطلب الآن»، «اكتشف التفاصيل»، «احجز استشارة».",
+      ctaInDesc ? "موجودة" : "غير موجودة");
+
+    /* ---- المحتوى ---- */
+    var w = stats.words;
+    var wScore = w >= 600 ? 1 : (w >= 300 ? 0.75 : (w >= 150 ? 0.4 : (w > 0 ? 0.15 : 0)));
+    mk("content", 12, wScore, "حجم محتوى الصفحة",
+      "الصفحة تحتوي " + fmt(w) + " كلمة. الصفحات التي تتصدّر عادة بين 600 و1500 كلمة حسب المنافسة.",
+      w >= 600 ? "الحجم مناسب، ركّز على العمق والتفصيل داخل نفس الموضوع." : "أضف أقسامًا تشرح التفاصيل، أمثلة، وأسئلة شائعة للوصول إلى 600 كلمة على الأقل.",
+      fmt(w) + " كلمة");
+
+    var pScore = stats.paras >= 4 ? 1 : (stats.paras >= 2 ? 0.6 : (stats.paras === 1 ? 0.3 : 0));
+    mk("content", 4, pScore, "تقسيم النص إلى فقرات",
+      "عدد الفقرات الحالي " + fmt(stats.paras) + ". الفقرات القصيرة تسهّل القراءة على الموبايل.",
+      "قسّم النص إلى فقرات من 2 إلى 4 أسطر، وافصل بين الأفكار بمسافة سطر.",
+      fmt(stats.paras) + " فقرة");
+
+    var apScore = stats.avgPara <= 90 ? 1 : (stats.avgPara <= 130 ? 0.6 : 0.3);
+    mk("content", 4, stats.paras ? apScore : 0, "متوسط طول الفقرة",
+      "متوسط الفقرة " + fmt(Math.round(stats.avgPara)) + " كلمة. فوق 130 كلمة تصبح الفقرة ثقيلة على القارئ.",
+      "اكسر الفقرات الطويلة إلى فقرتين، وكل فقرة تحمل فكرة واحدة.",
+      fmt(Math.round(stats.avgPara)) + " كلمة/فقرة");
+
+    /* ---- الكلمات المفتاحية ---- */
+    var dScoreKw = occ === 0 ? 0 : (density >= 0.5 && density <= 2.5 ? 1 : ((density > 0 && density < 0.5) || (density > 2.5 && density <= 3.5) ? 0.5 : 0));
+    mk("keywords", 11, dScoreKw, occ === 0 ? "الكلمة المفتاحية غير موجودة في النص" : (density > 3.5 ? "كثافة الكلمة مرتفعة (حشو)" : "كثافة الكلمة المفتاحية " + pct(density) + "%"),
+      "ظهرت «" + (kw||"—") + "» " + fmt(occ) + " مرة في " + fmt(w) + " كلمة، أي كثافة " + pct(density) + "%. المدى الطبيعي 0.5% – 2.5%.",
+      occ === 0 ? "اكتب الكلمة المفتاحية في المقدمة وفي عنوانين فرعيين على الأقل، بصيغة طبيعية."
+        : (density > 3.5 ? "قلّل التكرار: استبدل بعضها بمرادفات وأسئلة قريبة من نفس المعنى." : "زد ذكرها مرة أو مرتين داخل المتن دون حشو."),
+      fmt(occ) + " مرة · " + pct(density) + "%");
+
+    var kwFirst = hasPhrase(stats.first100, kw);
+    mk("keywords", 6, kwFirst ? 1 : 0, kwFirst ? "الكلمة المفتاحية في أول 100 كلمة" : "الكلمة المفتاحية متأخرة عن أول 100 كلمة",
+      kwFirst ? "ظهورها مبكرًا يوضّح موضوع الصفحة لمحرك البحث بسرعة." : "أول 100 كلمة لا تحتوي الكلمة المفتاحية، وهذا يضعف تحديد موضوع الصفحة.",
+      kwFirst ? "لا تغيير مطلوب." : "اذكر الكلمة المفتاحية في الجملة الأولى أو الثانية من المقدمة.",
+      kwFirst ? "موجودة" : "غير موجودة");
+
+    var kwH1 = st.h1.some(function(h){ return hasPhrase(h, kw); });
+    mk("keywords", 5, kwH1 ? 1 : 0, kwH1 ? "الكلمة المفتاحية في H1" : "الكلمة المفتاحية غائبة عن H1",
+      kwH1 ? "عنوان الصفحة الرئيسي (H1) يحتوي الكلمة المفتاحية." : "H1 هو العنوان الأكبر في الصفحة، وغياب الكلمة عنه يقلّل الصلة.",
+      kwH1 ? "لا تغيير مطلوب." : "اجعل H1 جملة تحتوي الكلمة المفتاحية بوضوح، مثل: «" + (kw||"الكلمة المفتاحية") + " — دليل عملي».",
+      kwH1 ? "موجودة" : (st.h1.length ? "غير موجودة" : "لا يوجد H1"));
+
+    var kwH2 = st.h2.some(function(h){ return hasPhrase(h, kw); });
+    mk("keywords", 5, kwH2 ? 1 : 0.2, kwH2 ? "الكلمة المفتاحية في أحد العناوين الفرعية" : "لا يوجد عنوان فرعي يحتوي الكلمة المفتاحية",
+      kwH2 ? "وجودها في H2 يربط الأقسام بالموضوع الرئيسي." : "العناوين الفرعية لا تحتوي الكلمة المفتاحية ولا صيغة قريبة منها.",
+      kwH2 ? "لا تغيير مطلوب." : "اجعل عنوانًا فرعيًا واحدًا على الأقل يحتوي الكلمة المفتاحية أو صيغة قريبة.",
+      kwH2 ? "موجودة" : "غير موجودة");
+
+    /* ---- الهيكل ---- */
+    var h1n = st.h1.length;
+    mk("structure", 8, h1n === 1 ? 1 : (h1n === 0 ? 0 : 0.5), h1n === 1 ? "عنوان H1 واحد — صحيح" : (h1n === 0 ? "لا يوجد عنوان H1" : "أكثر من عنوان H1 في الصفحة"),
+      "عدد عناوين H1 الحالي " + fmt(h1n) + ". الصحيح عنوان واحد لكل صفحة.",
+      h1n === 1 ? "لا تغيير مطلوب." : (h1n === 0 ? "أضف H1 واحدًا أعلى المحتوى يحتوي الكلمة المفتاحية." : "اترك H1 واحدًا وحوّل الباقي إلى H2."),
+      fmt(h1n) + " عنوان");
+
+    var h2n = st.h2.length;
+    mk("structure", 6, h2n >= 3 ? 1 : (h2n === 2 ? 0.7 : (h2n === 1 ? 0.4 : 0)), "عدد العناوين الفرعية H2",
+      "عدد عناوين H2 الحالي " + fmt(h2n) + ". كل قسم رئيسي يحتاج عنوانًا فرعيًا.",
+      h2n >= 3 ? "لا تغيير مطلوب." : "أضف عناوين فرعية تقسم المقال: التعريف، الخطوات، الأسعار، الأسئلة الشائعة.",
+      fmt(h2n) + " عنوان");
+
+    var perHeading = (h1n + h2n) ? w / (h1n + h2n) : w;
+    mk("structure", 5, !(h1n + h2n) ? 0 : (perHeading <= 300 ? 1 : (perHeading <= 450 ? 0.6 : 0.3)), "توزيع العناوين داخل النص",
+      "كل عنوان يغطي تقريبًا " + fmt(Math.round(perHeading)) + " كلمة. الأفضل ألا يتجاوز 300 كلمة بين عنوانين.",
+      perHeading <= 300 ? "التوزيع جيد." : "أضف عنوانين فرعيين داخل الأقسام الطويلة لتسهيل التصفح والقراءة.",
+      fmt(Math.round(perHeading)) + " كلمة/عنوان");
+
+    var hasList = /(^|\n)\s*([-•*]|\d+[.)]|أولًا|ثانيًا|ثالثًا)/m.test(st.text);
+    mk("structure", 3, hasList ? 1 : 0.3, "استخدام قوائم أو نقاط",
+      hasList ? "الصفحة تحتوي قائمة أو نقاطًا مرقّمة، وهذا يظهر في المقتطف المميز." : "النص كله فقرات متصلة بدون قوائم.",
+      hasList ? "لا تغيير مطلوب." : "حوّل خطوات أو مميزات إلى قائمة نقطية من 3 إلى 6 عناصر.",
+      hasList ? "موجودة" : "غير موجودة");
+
+    /* ---- التقنية ---- */
+    if(inp.slug){
+      var slugLen = inp.slug.length;
+      var slugOk = slugLen <= 60 && !/\s/.test(inp.slug) && !/_/.test(inp.slug);
+      mk("technical", 4, slugOk ? 1 : 0.3, "رابط الصفحة (Slug)",
+        "الرابط الحالي: " + inp.slug + " (" + fmt(slugLen) + " حرفًا).",
+        slugOk ? "الرابط قصير ونظيف." : "اجعل الرابط قصيرًا بالإنجليزية أو بحروف متصلة بشرطات، بدون مسافات أو شرطات سفلية.",
+        slugLen + " حرفًا");
+    } else {
+      mk("technical", 4, 0.4, "رابط الصفحة غير محدد",
+        "لم يتم إدخال رابط الصفحة، ولا يمكن فحصه.",
+        "أدخل مسار الصفحة مثل /ecommerce-design للتأكد من قِصره وخلوّه من المسافات.",
+        "غير محدد");
+    }
+    if(st.fromHtml){
+      var imgN = st.images.length, altN = st.images.filter(function(i){ return i.alt.length > 0; }).length;
+      var altScore = imgN === 0 ? 0.5 : altN / imgN;
+      mk("technical", 6, altScore, imgN === 0 ? "لا توجد صور في الصفحة" : "نص بديل (alt) للصور: " + fmt(altN) + " من " + fmt(imgN),
+        imgN === 0 ? "الصفحة بلا صور، وهذا يقلّل وقت البقاء والتفاعل." : "الصور التي تحمل alt تساعد البحث بالصور وإمكانية الوصول.",
+        imgN === 0 ? "أضف صورة واحدة على الأقل مع نص بديل وصفي." : "اكتب alt وصفيًا لكل صورة يحتوي معنى الصورة لا اسم الملف.",
+        fmt(altN) + "/" + fmt(imgN));
+
+      var internal = 0, external = 0;
+      st.links.forEach(function(href){
+        if(/^(https?:)?\/\//i.test(href)) external++; else if(href && href.charAt(0) !== "#") internal++;
+      });
+      mk("technical", 4, internal >= 2 ? 1 : (internal === 1 ? 0.6 : 0.2), "روابط داخلية: " + fmt(internal),
+        "الروابط الداخلية توزّع سلطة الموقع وتزيد صفحات الزيارة.",
+        internal >= 2 ? "جيد، أضف رابطًا داخليًا للصفحة الأهم في الموقع." : "أضف رابطين داخليين على الأقل إلى صفحات مرتبطة بالموضوع.",
+        fmt(internal) + " رابط");
+      mk("technical", 3, external >= 1 ? 1 : 0.4, "روابط خارجية موثوقة: " + fmt(external),
+        "ربط مصدر موثوق يقوّي مصداقية المحتوى.",
+        external >= 1 ? "جيد." : "أضف رابطًا واحدًا لمصدر موثوق يدعم معلومة في الصفحة.",
+        fmt(external) + " رابط");
+    }
+
+    /* ---- القراءة ---- */
+    var asScore = stats.avgSentence === 0 ? 0 : (stats.avgSentence <= 18 ? 1 : (stats.avgSentence <= 25 ? 0.6 : 0.3));
+    mk("readability", 6, asScore, "متوسط طول الجملة",
+      "متوسط الجملة " + fmt(Math.round(stats.avgSentence)) + " كلمة. الجملة العربية المريحة بين 10 و18 كلمة.",
+      asScore >= 1 ? "الأسلوب مريح للقراءة." : "قسّم الجمل الطويلة إلى جملتين، واستبدل الروابط الطويلة بنقاط.",
+      fmt(Math.round(stats.avgSentence)) + " كلمة/جملة");
+
+    var longScore = stats.longRatio <= 0.2 ? 1 : (stats.longRatio <= 0.4 ? 0.6 : 0.3);
+    mk("readability", 4, stats.sentences ? longScore : 0, "الجمل الطويلة جدًا",
+      "نسبة الجمل فوق 25 كلمة: " + fmt(Math.round(stats.longRatio*100)) + "%.",
+      longScore >= 1 ? "النسبة صحية." : "اختصر الجمل الطويلة، فالقارئ على الموبايل ينسحب من النص الكثيف.",
+      fmt(Math.round(stats.longRatio*100)) + "%");
+
+    var hasQ = /[؟?]/.test(st.text) || st.h2.concat(st.h3).some(function(h){ return /^(هل|كيف|ما|لماذا|متى|أين|كم)/.test(h); });
+    mk("readability", 3, hasQ ? 1 : 0.3, "أسئلة داخل المحتوى",
+      hasQ ? "وجود أسئلة يزيد فرصة الظهور في «الأسئلة الشائعة» بنتائج البحث." : "لا توجد أسئلة بصيغة مباشرة في النص أو العناوين.",
+      hasQ ? "لا تغيير مطلوب." : "أضف قسم «أسئلة شائعة» بثلاثة أسئلة يبحث عنها جمهورك فعلًا.",
+      hasQ ? "موجودة" : "غير موجودة");
+
+    var ctaInText = CTA_WORDS.some(function(x){ return st.text.indexOf(x) >= 0; });
+    mk("readability", 3, ctaInText ? 1 : 0.4, "دعوة لخطوة داخل المحتوى",
+      ctaInText ? "المحتوى يطلب من القارئ خطوة واضحة." : "المحتوى يشرح بدون أن يوجّه القارئ لخطوة تالية.",
+      ctaInText ? "جيد." : "أضف دعوة واضحة في نهاية الصفحة: «اطلب الآن»، «تواصل معنا»، «احجز موعدك».",
+      ctaInText ? "موجودة" : "غير موجودة");
+
+    /* ---- الحساب النهائي ---- */
+    var totalW = 0, earned = 0, groupStats = {};
+    Object.keys(GROUPS).forEach(function(g){ groupStats[g] = {w:0, e:0}; });
+    checks.forEach(function(c){
+      if(c.skip) return;
+      totalW += c.weight; earned += c.weight * c.score;
+      groupStats[c.group].w += c.weight; groupStats[c.group].e += c.weight * c.score;
+      c.earned = c.weight * c.score;
+      c.points = Math.round((c.weight - c.earned) * 10) / 10;
+      c.sev = c.score >= 0.999 ? "good" : ((c.score <= 0.001 && c.weight >= 6) ? "critical" : "warning");
+    });
+    var score = totalW ? Math.round((earned / totalW) * 100) : 0;
+    var grade, gradeClass;
+    if(score >= 85){ grade = "ممتاز — جاهزة للمنافسة"; gradeClass = "grade-top"; }
+    else if(score >= 70){ grade = "جيد — قريب من القمة"; gradeClass = "grade-good"; }
+    else if(score >= 50){ grade = "يحتاج تحسين"; gradeClass = "grade-mid"; }
+    else { grade = "ضعيف — ابدأ بالإصلاحات الحرجة"; gradeClass = "grade-bad"; }
+
+    return {
+      input: inp, st: st, stats: stats, checks: checks, score: score,
+      grade: grade, gradeClass: gradeClass, groups: groupStats,
+      occ: occ, density: density, kwLen: kwLen,
+      critical: checks.filter(function(c){ return c.sev === "critical"; }).length,
+      warnings: checks.filter(function(c){ return c.sev === "warning"; }).length,
+      passed: checks.filter(function(c){ return c.sev === "good"; }).length
+    };
+  }
+
+  /* ================= العرض ================= */
+  var STOP = ["في","من","على","عن","الى","إلى","مع","هذا","هذه","ذلك","التي","الذي","الذين","كان","كانت","يكون","لا","ما","هو","هي","هم","انه","أنه","ان","أن","او","أو","ثم","كل","بعض","اي","أي","كذلك","حتى","بعد","قبل","بين","عند","لدى","قد","لم","لن","ولا","كما","ايضا","أيضا","اذا","إذا","لكن","لكي","حيث","هناك","حول","ضمن","دون","غير","اكثر","أكثر","اقل","أقل","جدا","جدًا","علي","الي","فيه","فيها","منه","منها","له","لها","به","بها","انا","أنا","نحن","انت","أنت","كانوا","وكان","وقد","وفي","ومن","وعلى","الا","إلا"];
+  var state = { audit:null, sev:"all", plan:null };
+
+  function animateNumber(el, to){
+    var start = 0, dur = 900, t0 = performance.now();
+    function step(t){
+      var p = Math.min(1, (t - t0) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(start + (to - start) * eased);
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function renderResult(a){
+    $("#resultEmpty").classList.add("hidden");
+    $("#resultBody").classList.remove("hidden");
+    $("#resultMeta").textContent = "«" + (a.input.kw || "بدون كلمة مفتاحية") + "» · " + arDate(Date.now());
+    animateNumber($("#scoreVal"), a.score);
+    var C = 402.12;
+    var bar = $("#ringBar");
+    bar.setAttribute("stroke-dashoffset", String(C));
+    requestAnimationFrame(function(){ bar.setAttribute("stroke-dashoffset", String(C * (1 - a.score / 100))); });
+    var grade = $("#gradeText");
+    grade.textContent = a.grade;
+    grade.className = "grade " + a.gradeClass;
+    $("#gradeNote").textContent = fmt(a.critical) + " مشكلة حرجة · " + fmt(a.warnings) + " تحسين مهم · " + fmt(a.passed) + " عنصر مكتمل";
+
+    var st = a.stats;
+    var stats = [
+      {v: fmt(st.words), l: "كلمة"},
+      {v: fmt(st.paras), l: "فقرة"},
+      {v: fmt(st.sentences), l: "جملة"},
+      {v: fmt(Math.round(st.avgSentence)), l: "كلمة/جملة"},
+      {v: fmt(a.occ), l: "تكرار الكلمة"},
+      {v: pct(a.density) + "%", l: "الكثافة"}
+    ];
+    $("#statsGrid").innerHTML = stats.map(function(s){
+      return '<div class="stat"><b>' + s.v + '</b><span>' + s.l + '</span></div>';
+    }).join("");
+
+    var bars = Object.keys(a.groups).filter(function(g){ return a.groups[g].w > 0; }).map(function(g){
+      var p = Math.round(a.groups[g].e / a.groups[g].w * 100);
+      return '<div class="bar-row"><span>' + GROUPS[g] + '</span><div class="bar-track"><div class="bar-fill" style="width:' + p + '%"></div></div><b>' + arDigits(p) + '%</b></div>';
+    });
+    $("#barsGrid").innerHTML = bars.join("");
+    renderFixes(a);
+    renderKwTable(a);
+    $("#fixesSection").classList.remove("hidden");
+  }
+
+  function renderFixes(a){
+    var list = a.checks.filter(function(c){ return !c.skip; })
+      .filter(function(c){ return state.sev === "all" ? true : c.sev === state.sev; })
+      .sort(function(x, y){
+        var rank = {critical:0, warning:1, good:2};
+        if(rank[x.sev] !== rank[y.sev]) return rank[x.sev] - rank[y.sev];
+        return (y.weight * (1 - y.score)) - (x.weight * (1 - x.score));
+      });
+    if(!list.length){
+      $("#fixesList").innerHTML = '<div class="card" style="text-align:center;color:var(--muted);padding:26px">لا توجد عناصر في هذا التصنيف.</div>';
+      return;
+    }
+    $("#fixesList").innerHTML = list.map(function(c){
+      var label = c.sev === "critical" ? "حرج" : (c.sev === "warning" ? "مهم" : "مكتمل");
+      var pts = c.sev === "good" ? "مكتمل" : "+" + (Math.round(c.points * 10) / 10).toString().replace(".", "٫") + " نقطة";
+      return '<article class="fix ' + c.sev + '">' +
+        '<div class="fix-top"><span class="pill ' + c.sev + '">' + label + '</span>' +
+        '<h3>' + esc(c.title) + '</h3><span class="pts">' + pts + '</span></div>' +
+        '<p class="why">' + esc(c.why) + '</p>' +
+        (c.sev === "good" ? "" : '<p class="how"><b>الإصلاح:</b> ' + esc(c.fix) + '</p>') +
+        (c.metric ? '<div class="metric">القياس الحالي: ' + esc(c.metric) + ' · وزن العنصر ' + arDigits(c.weight) + '</div>' : '') +
+        '</article>';
+    }).join("");
+  }
+
+  function topTerms(a, limit){
+    var counts = {};
+    var kwSet = {};
+    stemAll(toks(a.input.kw)).forEach(function(s){ kwSet[s] = 1; });
+    a.stats.tokens.forEach(function(tk){
+      var s = stem(tk);
+      if(tk.length < 3 || STOP.indexOf(tk) >= 0 || kwSet[s]) return;
+      counts[s] = (counts[s] || 0) + 1;
+    });
+    return Object.keys(counts).map(function(k){ return {term: k, n: counts[k]}; })
+      .filter(function(x){ return x.n >= 3; })
+      .sort(function(x, y){ return y.n - x.n; }).slice(0, limit || 6);
+  }
+
+  function renderKwTable(a){
+    var rows = [];
+    var inTitle = hasPhrase(a.st.title, a.input.kw) ? "on" : "off";
+    var inDesc = hasPhrase(a.st.desc, a.input.kw) ? "on" : "off";
+    var inH1 = a.st.h1.some(function(h){ return hasPhrase(h, a.input.kw); }) ? "on" : "off";
+    var inFirst = hasPhrase(a.stats.first100, a.input.kw) ? "on" : "off";
+    function tag(v){ return '<span class="tag ' + v + '">' + (v === "on" ? "✓" : "—") + '</span>'; }
+    rows.push('<tr><td><b>' + esc(a.input.kw || "—") + '</b> <span class="tag">رئيسية</span></td>' +
+      '<td class="num">' + fmt(a.occ) + '</td><td class="num">' + pct(a.density) + '%</td>' +
+      '<td>' + tag(inTitle) + '</td><td>' + tag(inDesc) + '</td><td>' + tag(inH1) + '</td><td>' + tag(inFirst) + '</td></tr>');
+    topTerms(a, 6).forEach(function(t){
+      var dens = a.stats.words ? (t.n / a.stats.words) * 100 : 0;
+      rows.push('<tr><td>' + esc(t.term) + ' <span class="tag">كلمة متكررة</span></td>' +
+        '<td class="num">' + fmt(t.n) + '</td><td class="num">' + pct(dens) + '%</td>' +
+        '<td><span class="tag off">—</span></td><td><span class="tag off">—</span></td><td><span class="tag off">—</span></td><td><span class="tag off">—</span></td></tr>');
+    });
+    $("#kwTable tbody").innerHTML = rows.join("");
+  }
+
+  /* ================= التقرير والسجل ================= */
+  function summaryText(a){
+    var lines = [];
+    lines.push("تقرير متصدِّر — " + arDate(Date.now()));
+    lines.push("الكلمة المفتاحية: " + (a.input.kw || "—"));
+    lines.push("الدرجة: " + a.score + "/100 — " + a.grade);
+    lines.push("الكلمات: " + a.stats.words + " · التكرار: " + a.occ + " · الكثافة: " + pct(a.density) + "%");
+    lines.push("");
+    lines.push("الإصلاحات بالأولوية:");
+    a.checks.filter(function(c){ return !c.skip && c.sev !== "good"; })
+      .sort(function(x, y){ return (y.weight * (1 - y.score)) - (x.weight * (1 - x.score)); })
+      .forEach(function(c, i){ lines.push((i+1) + ") [" + (c.sev === "critical" ? "حرج" : "مهم") + "] " + c.title + " — " + c.fix); });
+    return lines.join("\n");
+  }
+
+  function reportHtml(a){
+    var fixes = a.checks.filter(function(c){ return !c.skip && c.sev !== "good"; })
+      .sort(function(x, y){ return (y.weight * (1 - y.score)) - (x.weight * (1 - x.score)); });
+    var rows = fixes.map(function(c, i){
+      return "<tr><td>" + (i+1) + "</td><td>" + esc(c.title) + "</td><td>" + (c.sev === "critical" ? "حرج" : "مهم") + "</td><td>" + esc(c.fix) + "</td></tr>";
+    }).join("");
+    return "<!DOCTYPE html><html lang='ar' dir='rtl'><head><meta charset='utf-8'><title>تقرير سيو — " + esc(a.input.kw) + "</title>" +
+      "<style>body{font-family:'Noto Sans Arabic',Tahoma,sans-serif;background:#0B1020;color:#EEF1F8;padding:32px;line-height:1.8;max-width:900px;margin:auto}" +
+      "h1{font-size:24px;color:#E9C46A}table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}" +
+      "th,td{border:1px solid rgba(255,255,255,.15);padding:9px 11px;text-align:right}th{background:rgba(255,255,255,.06)}" +
+      ".big{font-size:44px;color:#E9C46A;font-weight:700}.muted{color:#9AA3B8;font-size:13px}</style></head><body>" +
+      "<h1>تقرير السيو — متصدِّر</h1><p class='muted'>" + arDate(Date.now()) + " · الكلمة المفتاحية: " + esc(a.input.kw) + "</p>" +
+      "<p class='big'>" + a.score + " / 100</p><p>" + esc(a.grade) + "</p>" +
+      "<p class='muted'>كلمات: " + a.stats.words + " · تكرار الكلمة: " + a.occ + " · الكثافة: " + pct(a.density) + "% · فقرات: " + a.stats.paras + "</p>" +
+      "<h2>الإصلاحات بالأولوية</h2><table><thead><tr><th>#</th><th>العنصر</th><th>الأولوية</th><th>الإصلاح المقترح</th></tr></thead><tbody>" + rows + "</tbody></table>" +
+      "<p class='muted' style='margin-top:26px'>تقرير محلي من أداة متصدِّر — لا يعتمد على أي خدمة خارجية.</p></body></html>";
+  }
+
+  function saveAudit(a){
+    var log = store("mt.audits.v1") || [];
+    log.unshift({
+      id: "a" + Date.now(), ts: Date.now(), kw: a.input.kw, score: a.score,
+      title: a.input.title, critical: a.critical, warnings: a.warnings, passed: a.passed,
+      words: a.stats.words, occ: a.occ, density: Math.round(a.density * 10) / 10
+    });
+    log = log.slice(0, 60);
+    store("mt.audits.v1", log);
+    renderLog();
+  }
+
+  function renderLog(){
+    var log = store("mt.audits.v1") || [];
+    $("#logCount").textContent = String(log.length);
+    if(!log.length){
+      $("#logList").innerHTML = '<div class="empty" style="min-height:180px"><h3>السجل فاضي</h3><p>كل تحليل تعمله هيتسجل هنا تلقائيًا مع الدرجة والتاريخ.</p></div>';
+      return;
+    }
+    $("#logList").innerHTML = log.map(function(row){
+      var cls = row.score >= 85 ? "grade-top" : (row.score >= 70 ? "grade-good" : (row.score >= 50 ? "grade-mid" : "grade-bad"));
+      return '<div class="log-item"><div><div class="kw">' + esc(row.kw || "بدون كلمة") + '</div>' +
+        '<div class="meta">' + arDate(row.ts) + ' · ' + fmt(row.words) + ' كلمة · ' + fmt(row.critical) + ' حرج · ' + fmt(row.warnings) + ' مهم</div></div>' +
+        '<div class="log-score ' + cls + '">' + row.score + '</div>' +
+        '<div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" data-open="' + row.id + '" type="button">فتح</button>' +
+        '<button class="btn btn-ghost btn-sm" data-del="' + row.id + '" type="button">حذف</button></div></div>';
+    }).join("");
+  }
+
+  /* ================= نموذج تجريبي ================= */
+  var SAMPLE = {
+    kw: "تصميم متجر إلكتروني",
+    title: "تصميم متجر إلكتروني احترافي مع خدمات التسويق الإلكتروني وإدارة الحملات الإعلانية والمحتوى",
+    desc: "نصمم متجرك الإلكتروني باحترافية مع ربط الدفع والشحن وتحسين السرعة. تصميم متجر إلكتروني يبدأ من 5000 جنيه.",
+    slug: "/تصميم متجر الكتروني",
+    brand: "استوديو فرج",
+    content: [
+      "# تصميم متجر إلكتروني",
+      "",
+      "تصميم متجر إلكتروني هو الخطوة الأولى لأي تاجر يريد البيع أونلاين بشكل جدي. في هذا الدليل نشرح كل ما تحتاجه قبل أن تبدأ، من اختيار المنصة إلى تجربة الشراء النهائية.",
+      "",
+      "## لماذا يهم تصميم متجر إلكتروني",
+      "",
+      "المتجر ليس صفحة عرض فقط. تصميم متجر إلكتروني جيد يعني أن الزائر يجد المنتج بسرعة، يفهم السعر، ويكمل الطلب في أقل من دقيقتين. أي تعقيد في الخطوات يزيد نسبة التخلي عن السلة. ونرى في مشاريعنا أن تحسين صفحة المنتج وحده يرفع الطلبات بنسبة تصل إلى ٣٥٪.",
+      "",
+      "## خطوات التنفيذ",
+      "",
+      "1. تحديد المنتجات والتصنيفات الأساسية.",
+      "2. اختيار منصة مناسبة لحجم المبيعات المتوقع.",
+      "3. تجهيز صور المنتجات ونصوصها.",
+      "4. ربط بوابة الدفع وشركة الشحن.",
+      "5. اختبار الطلب من الموبايل قبل الإطلاق.",
+      "",
+      "## الأسعار والمدة",
+      "",
+      "يختلف السعر حسب عدد المنتجات والمميزات المطلوبة. تصميم متجر إلكتروني بسيط يبدأ من ٥٠٠٠ جنيه ويستغرق أسبوعين تقريبًا. المتاجر الكبيرة تحتاج من أربعة إلى ستة أسابيع.",
+      "",
+      "## تصميم متجر إلكتروني: أخطاء شائعة",
+      "",
+      "أكبر خطأ هو تأجيل تحسين السرعة إلى ما بعد الإطلاق. الخطأ الثاني هو تجاهل صفحة الدفع. والخطأ الثالث هو نسخ تصميم متجر إلكتروني آخر بدون فهم جمهورك.",
+      "",
+      "## تصميم متجر إلكتروني: خلاصة",
+      "",
+      "ابدأ بنطاق صغير، اختبر كل خطوة، وحسّن باستمرار. لو محتاج مساعدة في تصميم متجر إلكتروني تواصل معنا."
+    ].join("\n")
+  };
+
+  /* ================= مولّد خطة المحتوى ================= */
+  var AUD = {
+    merchants: "أصحاب المتاجر والمشاريع الصغيرة",
+    professionals: "المهنيون وأصحاب الحِرَف",
+    students: "الطلاب والمبتدئون",
+    companies: "الشركات والمؤسسات",
+    consumers: "المستهلكون العاديون"
+  };
+  function buildPlan(kw, audience, goal, city){
+    var base = (kw || "").trim();
+    var y = new Date().getFullYear();
+    var c = (city || "").trim();
+    var clusters = [
+      {label:"تجارية — نية شراء قوية", tone:"شراء", items:[
+        "أفضل " + base, "سعر " + base, "شراء " + base, base + " بسعر مناسب",
+        "عرض " + base, "مقارنة " + base, "بديل " + base, base + " مع التركيب"
+      ]},
+      {label:"تعريفية — تعلّم وبحث", tone:"تعليم", items:[
+        "ما هو " + base, "كيف أختار " + base, "طريقة " + base, "دليل " + base,
+        base + " للمبتدئين", "أخطاء " + base, base + " خطوة بخطوة"
+      ]},
+      {label:"طويلة الذيل — منافسة أقل", tone:"ذيل طويل", items:[
+        base + " في " + (c || "مصر"), base + " أونلاين", base + " " + y,
+        base + " للشركات الصغيرة", base + " مجانًا", base + " قريب مني", base + " للمبتدئين " + y
+      ]},
+      {label:"أسئلة يبحث عنها الجمهور", tone:"سؤال", items:[
+        "هل " + base + " يستحق؟", "كم سعر " + base + "؟", "كيف أبدأ في " + base + "؟",
+        "ما الفرق بين " + base + " والبدائل؟", "من أفضل من يقدّم " + base + "؟", "كم يستغرق " + base + "؟"
+      ]}
+    ];
+    if(c){
+      clusters.push({label:"محلية — " + c, tone:"محلي", items:[
+        base + " في " + c, "أفضل " + base + " في " + c, base + " قريب من " + c,
+        "أسعار " + base + " في " + c, base + " " + c + " واتساب"
+      ]});
+    }
+
+    var goalSections = {
+      sales: ["العرض والسعر", "ماذا يحصل العميل بالتفصيل", "مقارنة بالبدائل", "ضمان واسترجاع", "آراء عملاء", "أسئلة قبل الشراء"],
+      leads: ["ما الذي ستحصل عليه", "لمن هذه الخدمة", "كيف نعمل خطوة بخطوة", "نماذج وأمثلة", "الأسئلة الشائعة"],
+      traffic: ["ما هو " + base, "لماذا يهم", "أنواع وأشكال", "خطوات التنفيذ", "أخطاء شائعة", "أدوات تساعدك", "أسئلة شائعة"],
+      trust: ["من نحن وقصتنا", "منهجيتنا في العمل", "دراسات حالة", "شهادات العملاء", "الأسئلة الشائعة"]
+    }[goal] || ["ما هو " + base, "خطوات التنفيذ", "أسئلة شائعة"];
+
+    var outline = [];
+    outline.push({level:1, text: base + " — دليل عملي " + y, words: 0});
+    outline.push({level:2, text:"مقدمة: لماذا يهم " + base + " الآن", words: 120});
+    goalSections.forEach(function(sec, i){
+      outline.push({level:2, text: sec, words: i === 0 ? 320 : 240});
+      if(i === 0){
+        outline.push({level:3, text:"المعايير التي يجب أن تقيسها", words: 140});
+        outline.push({level:3, text:"مثال تطبيقي", words: 140});
+      }
+    });
+    outline.push({level:2, text:"أسئلة شائعة عن " + base, words: 220});
+    outline.push({level:2, text:"الخطوة التالية", words: 110});
+
+    var weeks = [
+      {title:"الأسبوع ١ — الأساس", items:[
+        "صفحة خدمة أساسية: " + base,
+        "مقال تعريفي: ما هو " + base + " ولمن؟",
+        "مقال طويل الذيل: " + base + " " + y
+      ]},
+      {title:"الأسبوع ٢ — الثقة", items:[
+        "دراسة حالة أو تجربة عميل في " + base,
+        "مقال مقارنة: " + base + " مقابل البدائل",
+        "قسم أسئلة شائعة داخل الصفحة الأساسية"
+      ]},
+      {title:"الأسبوع ٣ — القرار", items:[
+        "صفحة أسعار: سعر " + base + " وما يشمله",
+        "مقال: أخطاء شائعة قبل " + base,
+        "شورت/ريلز يشرح العرض في ٣٠ ثانية"
+      ]},
+      {title:"الأسبوع ٤ — التوسّع", items:[
+        (c ? "صفحة محلية: " + base + " في " + c : "صفحة فرعية لمنطقة أو شريحة جديدة"),
+        "مقال: كيف أختار " + base + " خطوة بخطوة",
+        "تحديث الصفحة الأساسية بروابط داخلية وأسئلة جديدة"
+      ]}
+    ];
+
+    var metas = [
+      {t: base + " باحترافية — " + (c ? "خدمة في " + c : "دليل " + y), d:"نقدّم " + base + " بخطوات واضحة وأسعار معلنة. تعرّف على التفاصيل واطلب عرضك اليوم."},
+      {t: "أفضل " + base + " — مقارنة وأسعار " + y, d:"قارن بين خيارات " + base + " والأسعار والمدة، واختر الأنسب لمشروعك مع دليل مبسّط."},
+      {t: base + " للمبتدئين: خطوات وسعر ومدة", d:"كل ما تحتاجه قبل البدء في " + base + ": الخطوات، التكلفة، والمدة المتوقعة، وأخطاء يجب تجنّبها."}
+    ];
+
+    var links = [
+      "من كل مقال جديد إلى صفحة الخدمة الأساسية (" + base + ").",
+      "من صفحة الخدمة إلى صفحتين من المقالات التعليمية الأكثر قراءة.",
+      "من الأسئلة الشائعة إلى صفحة الأسعار.",
+      "رابط داخلي واحد على الأقل بين المقالات المتشابهة في الموضوع."
+    ];
+
+    return {kw: base, audience: audience, goal: goal, city: c, clusters: clusters, outline: outline, weeks: weeks, metas: metas, links: links};
+  }
+
+  function renderPlan(p){
+    var totalWords = p.outline.reduce(function(a,b){ return a + b.words; }, 0);
+    var clusterHtml = p.clusters.map(function(cl){
+      return '<div class="cluster"><h4>' + esc(cl.label) + ' <span class="tag">' + esc(cl.tone) + '</span></h4><div class="chips">' +
+        cl.items.map(function(it){ return '<button class="chip" type="button" data-copy="' + esc(it) + '">' + esc(it) + '</button>'; }).join("") +
+        '</div></div>';
+    }).join("");
+    var outlineHtml = p.outline.map(function(o){
+      return '<div class="outline-item' + (o.level > 1 ? " sub" : "") + '"><span class="h">' + (o.level === 1 ? "H1" : (o.level === 2 ? "H2" : "H3")) + '</span>' +
+        '<span class="t">' + esc(o.text) + '</span><span class="w">' + (o.words ? fmt(o.words) + " كلمة" : "—") + '</span></div>';
+    }).join("");
+    var weeksHtml = p.weeks.map(function(wk){
+      return '<div class="week"><h5>' + esc(wk.title) + '</h5><ul>' + wk.items.map(function(i){ return '<li>' + esc(i) + '</li>'; }).join("") + '</ul></div>';
+    }).join("");
+    var metasHtml = p.metas.map(function(m){
+      return '<tr><td style="min-width:220px">' + esc(m.t) + ' <span class="tag">' + fmt(m.t.length) + ' حرف</span></td><td>' + esc(m.d) + '</td></tr>';
+    }).join("");
+
+    $("#planEmpty").classList.add("hidden");
+    $("#planBody").classList.remove("hidden");
+    $("#planBody").innerHTML =
+      '<div class="card-head"><h2>خطة «' + esc(p.kw) + '»</h2><p class="hint">' + esc(AUD[p.audience] || "") + ' · ' + esc(({sales:"هدف: بيع مباشر", leads:"هدف: عملاء محتملون", traffic:"هدف: زيارات", trust:"هدف: ثقة"})[p.goal]) + '</p></div>' +
+      '<div class="stats" style="margin:0 0 18px">' +
+        '<div class="stat"><b>' + fmt(p.clusters.reduce(function(a,c){ return a + c.items.length; },0)) + '</b><span>كلمة مفتاحية</span></div>' +
+        '<div class="stat"><b>' + fmt(p.outline.length) + '</b><span>عنوان في الهيكل</span></div>' +
+        '<div class="stat"><b>' + fmt(totalWords) + '</b><span>كلمة مستهدفة</span></div>' +
+        '<div class="stat"><b>4</b><span>أسابيع نشر</span></div>' +
+      '</div>' +
+      '<div class="cluster"><h4>الهيكل المقترح للمقال</h4></div>' + outlineHtml +
+      '<div class="cluster" style="margin-top:18px"><h4>تقويم النشر — أربعة أسابيع</h4></div><div class="cal">' + weeksHtml + '</div>' +
+      '<div class="cluster" style="margin-top:18px"><h4>صيغ جاهزة للعنوان والوصف</h4></div><div class="table-wrap"><table><thead><tr><th>العنوان</th><th>الوصف</th></tr></thead><tbody>' + metasHtml + '</tbody></table></div>' +
+      '<div class="cluster" style="margin-top:18px"><h4>شبكة روابط داخلية</h4></div>' +
+      '<ul style="margin:0;padding-inline-start:18px;font-size:12.5px;color:#C6CEDF;line-height:1.9">' + p.links.map(function(l){ return '<li>' + esc(l) + '</li>'; }).join("") + '</ul>' +
+      '<div class="cluster" style="margin-top:18px"><h4>مجموعات الكلمات المفتاحية</h4></div>' + clusterHtml;
+  }
+
+  /* ================= التوصيل والأحداث ================= */
+  function setTab(name){
+    $$(".tab").forEach(function(t){
+      var on = t.getAttribute("data-tab") === name;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    ["audit","plan","log","about"].forEach(function(n){
+      var el = $("#tab-" + n);
+      if(el) el.classList.toggle("hidden", n !== name);
+    });
+    if(name === "log") renderLog();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  $$(".tab").forEach(function(t){
+    t.addEventListener("click", function(){ setTab(t.getAttribute("data-tab")); });
+  });
+
+  function updateCounters(){
+    var tl = $("#title").value.trim().length;
+    var dl = $("#desc").value.trim().length;
+    var wc = toks($("#content").value).length;
+    var tEl = $("#titleCount"), dEl = $("#descCount"), cEl = $("#contentCount");
+    tEl.innerHTML = "<b>" + fmt(tl) + "</b> حرف <span class='" + (tl >= 30 && tl <= 60 ? "good" : (tl ? "mid" : "")) + "'>المدى المثالي ٣٠ – ٦٠ حرفًا</span>";
+    dEl.innerHTML = "<b>" + fmt(dl) + "</b> حرف <span class='" + (dl >= 70 && dl <= 160 ? "good" : (dl ? "mid" : "")) + "'>المدى المثالي ٧٠ – ١٦٠ حرفًا</span>";
+    cEl.innerHTML = "<b>" + fmt(wc) + "</b> كلمة <span class='" + (wc >= 600 ? "good" : (wc >= 300 ? "mid" : "")) + "'>المستهدف ٦٠٠+</span>";
+  }
+
+  var saveTimer = null;
+  function saveDraft(){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function(){
+      store("mt.draft.v1", {
+        kw: $("#kw").value, title: $("#title").value, desc: $("#desc").value,
+        slug: $("#slug").value, brand: $("#brand").value, content: $("#content").value
+      });
+    }, 400);
+  }
+  ["kw","title","desc","slug","brand","content"].forEach(function(id){
+    var el = $("#" + id);
+    el.addEventListener("input", function(){ updateCounters(); saveDraft(); });
+  });
+
+  function fillForm(v){
+    $("#kw").value = v.kw || ""; $("#title").value = v.title || ""; $("#desc").value = v.desc || "";
+    $("#slug").value = v.slug || ""; $("#brand").value = v.brand || ""; $("#content").value = v.content || "";
+    $("#html").value = v.html || "";
+    updateCounters();
+  }
+
+  function runAnalysis(){
+    var inp = readInputs();
+    if(!inp.kw){ toast("اكتب الكلمة المفتاحية أولًا"); $("#kw").focus(); return; }
+    if(!inp.content && !inp.html){ toast("الصق نص الصفحة أو كود HTML"); $("#content").focus(); return; }
+    var a = analyze(inp);
+    state.audit = a;
+    renderResult(a);
+    saveAudit(a);
+    var sec = $("#fixesSection");
+    sec.classList.remove("hidden");
+    setTimeout(function(){ sec.scrollIntoView({behavior:"smooth", block:"start"}); }, 120);
+  }
+
+  $("#analyzeBtn").addEventListener("click", runAnalysis);
+  $("#sampleBtn").addEventListener("click", function(){ fillForm(SAMPLE); runAnalysis(); });
+  $("#clearBtn").addEventListener("click", function(){
+    fillForm({});
+    $("#resultBody").classList.add("hidden");
+    $("#resultEmpty").classList.remove("hidden");
+    $("#fixesSection").classList.add("hidden");
+    state.audit = null;
+    toast("تم مسح الحقول");
+  });
+
+  $("#extractBtn").addEventListener("click", function(){
+    var html = $("#html").value.trim();
+    if(!html){ toast("الصق كود HTML أولًا"); return; }
+    var st = buildStructure({kw: $("#kw").value, title:"", desc:"", content:"", html: html});
+    if(st.title) $("#title").value = st.title;
+    if(st.desc) $("#desc").value = st.desc;
+    if(st.text) $("#content").value = st.text.slice(0, 20000);
+    updateCounters();
+    $("#extractNote").innerHTML = "تم استخراج: " + fmt(st.h1.length) + " H1 · " + fmt(st.h2.length) + " H2 · " + fmt(st.images.length) + " صورة · " + fmt(st.links.length) + " رابط";
+    toast("تم استخراج البيانات");
+  });
+
+  $("#sevSeg").addEventListener("click", function(e){
+    var b = e.target.closest("button");
+    if(!b) return;
+    state.sev = b.getAttribute("data-sev");
+    $$("#sevSeg button").forEach(function(x){ x.classList.toggle("on", x === b); });
+    if(state.audit) renderFixes(state.audit);
+  });
+
+  $("#printBtn").addEventListener("click", function(){ window.print(); });
+  $("#reportBtn").addEventListener("click", function(){
+    if(!state.audit){ toast("حلّل صفحة أولًا"); return; }
+    download("تقرير-سيو-" + (state.audit.input.kw || "صفحة") + ".html", reportHtml(state.audit), "text/html;charset=utf-8");
+  });
+  $("#copyReportBtn").addEventListener("click", function(){
+    if(!state.audit){ toast("حلّل صفحة أولًا"); return; }
+    copyText(summaryText(state.audit));
+  });
+
+  $("#clearLogBtn").addEventListener("click", function(){
+    if(!(store("mt.audits.v1") || []).length){ toast("السجل فاضي أصلًا"); return; }
+    if(window.confirm("حذف كل سجل التحليلات من هذا الجهاز؟")){
+      store("mt.audits.v1", []);
+      renderLog();
+      toast("تم حذف السجل");
+    }
+  });
+  $("#logList").addEventListener("click", function(e){
+    var open = e.target.closest("[data-open]");
+    var del = e.target.closest("[data-del]");
+    if(open){
+      var log = store("mt.audits.v1") || [];
+      var row = log.filter(function(r){ return r.id === open.getAttribute("data-open"); })[0];
+      if(row){
+        $("#kw").value = row.kw || ""; $("#title").value = row.title || "";
+        $("#content").value = ""; updateCounters();
+        setTab("audit");
+        toast("تم تحميل بيانات التحليل — أعد لصق النص لتحليل جديد");
+      }
+    }
+    if(del){
+      var list = (store("mt.audits.v1") || []).filter(function(r){ return r.id !== del.getAttribute("data-del"); });
+      store("mt.audits.v1", list);
+      renderLog();
+    }
+  });
+
+  $("#planBtn").addEventListener("click", function(){
+    var kw = $("#planKw").value.trim();
+    if(!kw){ toast("اكتب الكلمة المفتاحية"); $("#planKw").focus(); return; }
+    var p = buildPlan(kw, $("#planAudience").value, $("#planGoal").value, $("#planCity").value);
+    state.plan = p;
+    renderPlan(p);
+    $("#planCsvBtn").disabled = false;
+    store("mt.plan.v1", {kw: kw, audience: $("#planAudience").value, goal: $("#planGoal").value, city: $("#planCity").value});
+  });
+  $("#planKw").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); $("#planBtn").click(); } });
+
+  $("#planBody").addEventListener("click", function(e){
+    var chip = e.target.closest("[data-copy]");
+    if(chip){ copyText(chip.getAttribute("data-copy")); }
+  });
+
+  $("#planCsvBtn").addEventListener("click", function(){
+    var p = state.plan;
+    if(!p){ toast("ولّد الخطة أولًا"); return; }
+    var rows = [["النوع","العنصر","ملاحظات"]];
+    p.clusters.forEach(function(cl){ cl.items.forEach(function(it){ rows.push([cl.label, it, cl.tone]); }); });
+    p.outline.forEach(function(o){ rows.push(["هيكل H" + o.level, o.text, o.words ? o.words + " كلمة" : ""]); });
+    p.weeks.forEach(function(wk){ wk.items.forEach(function(it){ rows.push([wk.title, it, "تقويم النشر"]); }); });
+    p.metas.forEach(function(m){ rows.push(["عنوان مقترح", m.t, "وصف: " + m.d]); });
+    var csv = "\ufeff" + rows.map(function(r){
+      return r.map(function(cell){ return '"' + String(cell).replace(/"/g, '""') + '"'; }).join(",");
+    }).join("\r\n");
+    download("خطة-محتوى-" + (p.kw || "كلمة") + ".csv", csv, "text/csv;charset=utf-8");
+  });
+
+  /* ================= التثبيت والعمل أوفلاين ================= */
+  var deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    $("#installBtn").classList.remove("hidden");
+  });
+  $("#installBtn").addEventListener("click", function(){
+    if(!deferredPrompt){ toast("افتح قائمة المتصفح واختر «تثبيت التطبيق»"); return; }
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(){ deferredPrompt = null; $("#installBtn").classList.add("hidden"); });
+  });
+  window.addEventListener("appinstalled", function(){ $("#installBtn").classList.add("hidden"); });
+
+  if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){ /* يعمل التطبيق عادي بدون كاش */ });
+    });
+  }
+
+  /* ================= التشغيل ================= */
+  (function init(){
+    var draft = store("mt.draft.v1");
+    if(draft) fillForm(draft);
+    var planDraft = store("mt.plan.v1");
+    if(planDraft){
+      $("#planKw").value = planDraft.kw || "";
+      if(planDraft.audience) $("#planAudience").value = planDraft.audience;
+      if(planDraft.goal) $("#planGoal").value = planDraft.goal;
+      if(planDraft.city) $("#planCity").value = planDraft.city;
+    }
+    updateCounters();
+    renderLog();
+  })();
+})();
+</script>
+</body>
+</html>
